@@ -63,6 +63,10 @@ for i in "${PATHS[@]}"; do
     fi
 done
 
+if [[ -d "$HOME/android/sdk" ]]; then
+    export ANDROID_HOME="$HOME/android/sdk"
+fi
+
 eval "$(oh-my-posh init zsh --config "$HOME/.config/oh-my-posh/EDM115-newline.omp.json")"
 
 SAVEHIST=50000
