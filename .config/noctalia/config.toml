@@ -57,3 +57,6 @@ hide_when_no_media = true
 
 [widget.network]
 show_label = false
+
+[widget.workspaces]
+hide_when_empty = true
