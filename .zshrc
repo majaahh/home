@@ -51,7 +51,7 @@ alias sup="doas emerge --sync && doas emerge -avuDN @world"
 alias up="doas emerge -avuDN @world"
 
 PATHS=(
-     "$HOME/.bin" "$HOME/.local/bin" "$HOME/.local/lib"
+     "$HOME/.bin" "$HOME/.cargo/bin" "$HOME/.local/bin" "$HOME/.local/lib"
      "$HOME/.local/share/flatpak/exports/share/applications"
 )
 
