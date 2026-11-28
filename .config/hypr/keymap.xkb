@@ -1,0 +1,12 @@
+xkb_keymap {
+    xkb_keycodes { include "evdev+aliases(qwerty)" };
+    xkb_types { include "complete" };
+    xkb_compatibility { include "complete" };
+    xkb_symbols {
+        include "pc+pl+inet(evdev)+level3(switch)"
+        replace key <PRSC> {
+            type[Group1] = "FOUR_LEVEL",
+            symbols[Group1] = [ period, greater, greaterthanequal, division ]
+        };
+    };
+};

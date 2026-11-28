@@ -144,6 +144,7 @@ hl.config({
 -- Input
 hl.config({
 	input = {
+		kb_file = os.getenv("HOME") .. "/.config/hypr/keymap.xkb",
 		kb_layout = "pl",
 		kb_variant = "",
 		kb_model = "",

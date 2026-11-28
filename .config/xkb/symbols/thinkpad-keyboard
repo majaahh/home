@@ -1,0 +1,10 @@
+default partial alphanumeric_keys modifier_keys
+xkb_symbols "basic" {
+    include "pl(basic)"
+    include "level3(switch)"
+
+    replace key <PRSC> {
+        type[Group1] = "FOUR_LEVEL",
+        symbols[Group1] = [ period, greater, greaterthanequal, division ]
+    };
+};
