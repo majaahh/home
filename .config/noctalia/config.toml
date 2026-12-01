@@ -15,7 +15,7 @@ end = [
     "brightness",
     "battery",
     "control-center",
-    "session"
+    "session",
 ]
 font_family = "Google Sans Flex"
 font_weight = 600
@@ -24,10 +24,50 @@ margin_ends = 8
 radius = 11
 scale = 1.1000000089406967
 shadow = false
-start = [ "launcher", "workspaces" ]
+start = [
+    "launcher",
+    "workspaces",
+]
 
 [desktop_widgets]
 enabled = false
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [
+    "lockscreen-login-box@MONITOR_1",
+]
+
+[lockscreen_widgets.grid]
+cell_size = 16
+major_interval = 4
+visible = true
+
+[lockscreen_widgets.widget."lockscreen-login-box@MONITOR_1"]
+box_height = 196.0
+box_width = 810.0
+cx = 960.0
+cy = 898.0
+output = "MONITOR_1"
+rotation = 0.0
+type = "login_box"
+
+[lockscreen_widgets.widget."lockscreen-login-box@MONITOR_1".settings]
+background_color = "surface_variant"
+background_opacity = 0.88
+background_radius = 12.0
+center_password_text = false
+input_opacity = 1.0
+input_radius = 6.0
+layout = "regular"
+show_caps_lock = true
+show_keyboard_layout = true
+show_login_button = true
+show_media = true
+show_session_buttons = true
+show_unlock_hint = true
+show_weather = true
 
 [osd.kinds]
 volume_input = false
@@ -43,8 +83,10 @@ pure_black_dark = true
 source = "builtin"
 wallpaper_scheme = "m3-content"
 
-    [theme.templates]
-    builtin_ids = [ "btop" ]
+[theme.templates]
+builtin_ids = [
+    "btop",
+]
 
 [wallpaper.default]
 path = "/usr/share/noctalia/assets/noctalia-wallpaper.png"
