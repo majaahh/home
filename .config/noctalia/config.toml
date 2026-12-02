@@ -102,3 +102,8 @@ show_label = false
 
 [widget.workspaces]
 hide_when_empty = true
+scroll_repeat = "gesture"
+
+[widget.workspaces.actions]
+scroll_up = "exec mmsg dispatch viewtoleft_have_client"
+scroll_down = "exec mmsg dispatch viewtoright_have_client"
