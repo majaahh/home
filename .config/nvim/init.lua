@@ -21,7 +21,7 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 vim.g.mapleader = " "
-vim.g.maplocalleader = "\\"
+vim.g.maplocalleader = ","
 
 vim.cmd("filetype plugin indent on")
 vim.cmd("syntax enable")
