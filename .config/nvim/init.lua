@@ -57,6 +57,13 @@ require("lazy").setup({
 		{ "windwp/nvim-autopairs" },
 		{ "ya2s/nvim-cursorline" },
 		{ "yuttie/comfortable-motion.vim" },
+		{
+			"lervag/vimtex",
+			lazy = false,
+			init = function()
+				vim.g.vimtex_view_method = "zathura"
+			end,
+		},
 	},
 	checker = { enabled = false },
 })
@@ -332,7 +339,6 @@ vim.opt.clipboard = "unnamedplus"
 vim.opt.fillchars = { eob = " " }
 vim.g.mapleader = " "
 vim.cmd.set("timeout timeoutlen=3000 ttimeoutlen=100")
-vim.g.vimtex_view_method = "zathura"
 vim.opt.wrap = true
 vim.opt.whichwrap:append("<>[]hl")
 vim.opt.ignorecase = true
