@@ -333,6 +333,58 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
 	end,
 })
 
+local tex_spell_ignores = vim.api.nvim_create_namespace("tex_spell_ignores")
+vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile", "TextChanged", "TextChangedI", "TextChangedP" }, {
+	pattern = "*.tex",
+	callback = function(event)
+		local lines = vim.api.nvim_buf_get_lines(event.buf, 0, -1, false)
+		local ignored_lines, ignored_words = {}, {}
+
+		for row, line in ipairs(lines) do
+			local directive, words = line:match("^%s*%%%s*cspell:%s*(%S+)%s*(.*)$")
+			if directive == "ignore" then
+				ignored_lines[row] = true
+				for word in words:gmatch("[^%s,]+") do
+					table.insert(ignored_words, [[\V]] .. vim.fn.escape(word, [[\]]) .. [[\m]])
+				end
+			elseif directive == "disable-next-line" then
+				ignored_lines[row] = true
+				ignored_lines[row + 1] = true
+			end
+		end
+
+		vim.api.nvim_buf_clear_namespace(event.buf, tex_spell_ignores, 0, -1)
+		if not next(ignored_lines) then
+			return
+		end
+
+		local function ignore(row, start_col, end_col)
+			vim.api.nvim_buf_set_extmark(event.buf, tex_spell_ignores, row - 1, start_col, {
+				end_row = row - 1,
+				end_col = end_col,
+				spell = false,
+			})
+		end
+
+		local word_pattern = #ignored_words > 0 and [[\c\<\%(]] .. table.concat(ignored_words, [[\|]]) .. [[\)\>]]
+		for row, line in ipairs(lines) do
+			if ignored_lines[row] then
+				ignore(row, 0, #line)
+			elseif word_pattern then
+				local col = 0
+				while col < #line do
+					local match = vim.fn.matchstrpos(line, word_pattern, col)
+					if match[2] == -1 then
+						break
+					end
+					ignore(row, match[2], match[3])
+					col = match[3]
+				end
+			end
+		end
+	end,
+})
+
 vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
 	pattern = { "*.dts", "*.dtsi" },
 	callback = function()
