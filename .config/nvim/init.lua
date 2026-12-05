@@ -326,6 +326,14 @@ vim.opt.shiftwidth = 2
 vim.opt.softtabstop = 2
 
 vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
+	pattern = "*.tex",
+	callback = function()
+		vim.opt_local.spelllang = { "pl", "en_gb" }
+		vim.opt_local.spell = true
+	end,
+})
+
+vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
 	pattern = { "*.dts", "*.dtsi" },
 	callback = function()
 		vim.opt_local.expandtab = false
